@@ -14,9 +14,9 @@ function educ(){
               <span>My journey</span>
               <h1>Education</h1>
             </div>
-            <div className="main-timeline-2">
+            <div className="education-grid">
               
-              <div className="timeline-2 left-2">
+              <div className="education-card">
                 <Card>
                   <img src={ccat} className="card-img-top" alt="Responsive image"></img>
                   <CardBody p={4}>
@@ -31,7 +31,7 @@ function educ(){
                 </Card>
               </div>
             
-              <div className="timeline-2 right-2">
+              <div className="education-card">
                 <Card>
                   <img src={ama} className="card-img-top" alt="Responsive image"></img>
                   <CardBody p={4}>
