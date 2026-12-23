@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import viteLogo from '/vite.svg'
 import NavBar from './components/navbar'
 import Banner from './components/banner'
 import Education from './components/education'
+import Experience from './components/experience'
 import Projects from './components/projects'
-import ContactMe from './components/contactme'
 import Skills from './components/skills'
+import ContactMe from './components/contactme'
 import Footer from './components/footer'
+
 
 function App() {
 
@@ -15,13 +15,11 @@ function App() {
       <NavBar />
       <Banner />
       <Education />
+      <Experience />
       <Projects />
       <Skills />
       <ContactMe />
       <Footer />
-      
-      
-
     </>
   )
 }

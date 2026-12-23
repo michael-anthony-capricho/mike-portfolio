@@ -1,136 +1,44 @@
-/* The actual timeline (the vertical ruler) */
-.education{
-  background-color:#f5f5f5;
-  margin: 0;
+.education {
+  position:relative; overflow:hidden; padding:110px 0 120px;
+  background:#fff;
 }
-.education .education-header{
-  text-align: center;
-  position: relative;
-  padding: 50px;
-}
-.main-timeline-2 {
-  position: relative;
-}
-
-/* The actual timeline (the vertical ruler) */
-.main-timeline-2::after {
-  content: "";
-  position: absolute;
-  width: 3px;
-  background-color: #26c6da;
-  top: 0;
-  bottom: 10px;
-  left: 50%;
-  margin-left: -3px;
-}
-
-.card-img-top{
-  padding: 10px;
-}
-
-/* Container around content */
+.education .container { max-width:1180px; }
+.education .section-heading { text-align:left; }
+.main-timeline-2 { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.main-timeline-2::after { display:none; }
 .timeline-2 {
-  position: relative;
-  background-color: inherit;
-  width: 50%;
+  position:relative; width:100%; padding:0; left:auto;
+  opacity:0; animation:cardEnter .8s ease forwards;
 }
-
-/* The circles on the timeline */
-.timeline-2::after {
-  content: "";
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  right: -11px;
-  background-color: #26c6da;
-  top: 15px;
-  border-radius: 50%;
-  z-index: 1;
+.timeline-2:nth-child(2) { animation-delay:.12s; }
+.timeline-2::before,.timeline-2::after { display:none; }
+.timeline-2 .card {
+  height:100%; overflow:hidden; border:1px solid #e8edf5; border-radius:22px;
+  background:#fff; box-shadow:0 18px 50px rgba(15,23,42,.07);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
 }
-
-/* Place the container to the left */
-.left-2 {
-  padding: 0px 40px 20px 0px;
-  left: 0;
+.timeline-2 .card:hover {
+  transform:translateY(-8px); border-color:#d9dff0;
+  box-shadow:0 24px 58px rgba(15,23,42,.12);
 }
-
-/* Place the container to the right */
-.right-2 {
-  padding: 0px 0px 20px 40px;
-  left: 50%;
+.timeline-2 .card-img-top {
+  height:280px; width:100%; object-fit:cover;
+  transition:transform .6s ease;
 }
-
-/* Add arrows to the left container (pointing right) */
-.left-2::before {
-  content: " ";
-  position: absolute;
-  top: 18px;
-  z-index: 1;
-  right: 30px;
-  border: medium solid white;
-  border-width: 10px 0 10px 10px;
-  border-color: transparent transparent transparent white;
+.timeline-2 .card:hover .card-img-top { transform:scale(1.025); }
+.timeline-2 .card-body { padding:28px; }
+.timeline-2 h3 { margin-bottom:8px; color:#0f172a; font-size:24px; letter-spacing:-.03em; }
+.timeline-2 h4 { margin-bottom:16px; color:#64748b; font-size:16px; line-height:1.45; }
+.timeline-2 p { color:#6366f1 !important; font-size:13px; font-weight:800; }
+.acheivement-lists { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.acheivement-lists li {
+  padding:7px 10px; border-radius:999px; color:#475569;
+  background:#f1f5f9; font-size:12px; font-weight:800;
 }
-
-/* Add arrows to the right container (pointing left) */
-.right-2::before {
-  content: " ";
-  position: absolute;
-  top: 18px;
-  z-index: 1;
-  left: 30px;
-  border: medium solid white;
-  border-width: 10px 10px 10px 0;
-  border-color: transparent white transparent transparent;
-}
-
-/* Fix the circle for containers on the right side */
-.right-2::after {
-  left: -14px;
-}
-
-.acheivement-lists{
-    position: relative;
-    margin-left: 1rem;
-}
-
-/* Media queries - Responsive timeline on screens less than 600px wide */
-@media screen and (max-width: 600px) {
-  .education {
-    overflow: hidden;
-  }
-  /* Place the timelime to the left */
-  .main-timeline-2::after {
-    left: 31px;
-  }
-
-  /* Full-width containers */
-  .timeline-2 {
-    width: 100% !important;
-    padding-left: 70px !important;
-    padding-right: 25px !important;
-  }
-
-  /* Make sure that all arrows are pointing leftwards */
-  .timeline-2::before {
-    left: 60px;
-    border: medium solid white;
-    border-width: 10px 10px 10px 0;
-    border-color: transparent white transparent transparent;
-  }
-
-  /* Make sure all circles are at the same spot */
-  .left-2::after,
-  .right-2::after {
-    left: 18px;
-  }
-
-  .left-2::before {
-    right: auto;
-  }
-
-  /* Make all right containers behave like the left ones */
-  .right-2 {
-    left: 0%;
-  }
+@keyframes cardEnter { to { opacity:1; transform:translateY(0); } }
+.timeline-2 { transform:translateY(20px); }
+@media (max-width:767px) {
+  .education{padding:80px 0}
+  .main-timeline-2{grid-template-columns:1fr}
+  .timeline-2 .card-img-top{height:220px}
 }
