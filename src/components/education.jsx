@@ -18,7 +18,7 @@ function educ(){
               
               <div className="education-card">
                 <Card>
-                  <img src={ccat} className="card-img-top" alt="Responsive image"></img>
+                  <img src={ccat} className="card-img-top" alt="Cavite State University campus"></img>
                   <CardBody p={4}>
                     <h3 className="fw-bold">Cavite State University</h3>
                     <h4>Bachelor of Science in Information Technology</h4>
@@ -33,7 +33,7 @@ function educ(){
             
               <div className="education-card">
                 <Card>
-                  <img src={ama} className="card-img-top" alt="Responsive image"></img>
+                  <img src={ama} className="card-img-top" alt="AMA Cavite Campus"></img>
                   <CardBody p={4}>
                     <h3 className="fw-bold">AMA Cavite Campus</h3>
                     <h4>ICT – Computer Programming</h4>

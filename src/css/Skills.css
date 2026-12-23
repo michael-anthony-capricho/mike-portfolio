@@ -4,7 +4,7 @@
 }
 .skills .container { max-width:1180px; }
 .skills .skills-header {
-  margin:0 0 40px;
+  margin:0 0 32px;
   padding:0;
   color:#0f172a;
   font-size:clamp(38px,5vw,58px);
@@ -14,10 +14,12 @@
 }
 .skills .card-size {
   display:flex;
-  min-height:184px;
+  flex-direction:column;
+  min-height:148px;
   height:100%;
   align-items:center;
   justify-content:center;
+  padding:10px 8px 6px;
   border:1px solid #e4e9f2;
   border-radius:20px;
   background:#fff;
@@ -30,16 +32,17 @@
   box-shadow:0 20px 38px rgba(23,37,84,.12);
 }
 .skills .card-size .card-img-top {
-  width:84px !important;
-  height:84px !important;
-  padding:6px;
+  width:72px !important;
+  height:72px !important;
+  margin:0 auto 4px;
+  padding:2px;
   object-fit:contain !important;
   transition:transform .3s cubic-bezier(.2,.7,.2,1);
 }
 .skills .card-size:hover .card-img-top {
   transform:scale(1.1) rotate(-3deg);
 }
-.skills .card-size .card-body { padding:8px 12px 14px; }
+.skills .card-size .card-body { padding:2px 6px 6px; }
 .skills .card-size .card-title {
   margin:0;
   color:#334155;
@@ -48,7 +51,8 @@
 }
 @media (max-width:767px) {
   .skills { padding:80px 0; }
-  .skills .card-size { min-height:160px; }
+  .skills .skills-header { margin-bottom:26px; }
+  .skills .card-size { min-height:140px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .skills .card-size,

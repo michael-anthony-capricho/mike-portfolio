@@ -6,55 +6,46 @@ import { Download, ArrowDown } from 'react-bootstrap-icons';
 import TrackVisibility from 'react-on-screen';
 import '../css/Banner.css'
 
+const toRotate = ["Software Developer", "Aspiring Full Stack Developer"];
+const period = 2000;
+
 function Banner() {
   const [loopNum, setLoopNum] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState('');
   const [delta, setDelta] = useState(300 - Math.random() * 100);
-  const [index, setIndex] = useState(1);
-  const toRotate = [ "Software Developer", "Aspiring Full Stack Developer" ];
-  const period = 2000;
 
   useEffect(() => {
-    let ticker = setInterval(() => {
-      tick();
+    const fullText = toRotate[loopNum % toRotate.length];
+    const ticker = window.setTimeout(() => {
+      const updatedText = isDeleting
+        ? fullText.substring(0, text.length - 1)
+        : fullText.substring(0, text.length + 1);
+
+      setText(updatedText);
+
+      if (isDeleting) {
+        setDelta((previousDelta) => previousDelta / 2);
+      }
+
+      if (!isDeleting && updatedText === fullText) {
+        setIsDeleting(true);
+        setDelta(period);
+      } else if (isDeleting && updatedText === '') {
+        setIsDeleting(false);
+        setLoopNum((currentLoop) => currentLoop + 1);
+        setDelta(500);
+      }
     }, delta);
 
-    return () => { clearInterval(ticker) };
-  }, [text])
+    return () => window.clearTimeout(ticker);
+  }, [delta, isDeleting, loopNum, text]);
 
-  const tick = () => {
-    let i = loopNum % toRotate.length;
-    let fullText = toRotate[i];
-    let updatedText = isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1);
-
-    setText(updatedText);
-
-    if (isDeleting) {
-      setDelta(prevDelta => prevDelta / 2);
-    }
-
-    if (!isDeleting && updatedText === fullText) {
-      setIsDeleting(true);
-      setIndex(prevIndex => prevIndex - 1);
-      setDelta(period);
-    } else if (isDeleting && updatedText === '') {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setIndex(1);
-      setDelta(500);
-    } else {
-      setIndex(prevIndex => prevIndex + 1);
-    }
-  }
-
-
-  const handleDownload = (e) => {
+  const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = cv; // relative to public folder 
-    link.download = "Capricho, Michael Anthony L.pdf"; // file name for download
+    link.href = cv;
+    link.download = "Capricho, Michael Anthony L.pdf";
     link.click();
-    e.preventDefault(); 
   };
 
 
@@ -72,7 +63,7 @@ function Banner() {
                 <h1>Building useful things<br /><span className="txt-rotate"><span className="wrap">{text}</span></span></h1>
                   <p>I'm Mike, a Cum Laude IT graduate and software programmer focused on creating clean, reliable digital experiences.</p>
                   <div className="banner-actions">
-                    <button type="button" className="primary-btn" onClick={() => handleDownload()}>Download CV <Download size={18} /></button>
+                    <button type="button" className="primary-btn" onClick={handleDownload}>Download CV <Download size={18} /></button>
                     <a href="#projects" className="text-btn">View my work <ArrowDown size={17} /></a>
                   </div>
               </div>}

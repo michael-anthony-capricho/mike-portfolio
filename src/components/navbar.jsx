@@ -6,31 +6,48 @@ import { useEffect, useState } from 'react';
 import { Facebook, Instagram, Linkedin } from 'react-bootstrap-icons';
 import '../css/Navbar.css'
 
+const sectionNavigation = [
+    { id: 'home', key: 'home' },
+    { id: 'education', key: 'education' },
+    { id: 'experience', key: 'experience' },
+    { id: 'projects', key: 'projects' },
+    { id: 'skills', key: 'skills' },
+    { id: 'contact-me', key: 'contactme' },
+];
+
 function BasicExample() {
     const [activeLink, setActiveLink] = useState('home');
     const [scrolled, setScrolled] = useState(false);
+    const [expanded, setExpanded] = useState(false);
 
 
     useEffect(() => {
         const onScroll = () =>{
-            if (window.scrollY > 50) {
-                setScrolled(true)
-            } else {
-                setScrolled(false)
-            }
+            setScrolled(window.scrollY > 50);
+
+            let currentSection = 'home';
+            sectionNavigation.forEach(({ id, key }) => {
+                const section = document.getElementById(id);
+                if (section && section.getBoundingClientRect().top <= 120) {
+                    currentSection = key;
+                }
+            });
+            setActiveLink(currentSection);
         }
 
-        window.addEventListener("scroll", onScroll);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
 
         return () => window.removeEventListener("scroll", onScroll);
     }, [])
 
     const onUpdateActiveLink = (value) => {
         setActiveLink(value);
+        setExpanded(false);
     } 
 
   return (
-    <Navbar expand="lg" fixed="top" className={scrolled ? "scrolled" : ""}>
+    <Navbar expand="lg" fixed="top" expanded={expanded} onToggle={setExpanded} className={scrolled ? "scrolled" : ""}>
       <Container>
         <Navbar.Brand href="#home" onClick={() => onUpdateActiveLink('home')}>
           <span className="brand-mark">M</span>
@@ -38,13 +55,13 @@ function BasicExample() {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto align-items-lg-center">
-            <Nav.Link href="#home" className={activeLink == 'home' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('home')}>Home</Nav.Link>
-            <Nav.Link href="#education" className={activeLink == 'education' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('education')}>Education</Nav.Link>
-            <Nav.Link href="#experience" className={activeLink == 'experience' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('experience')}>Experience</Nav.Link>
-            <Nav.Link href="#projects" className={activeLink == 'projects' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('projects')}>Projects</Nav.Link>
-            <Nav.Link href="#skills" className={activeLink == 'skills' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('skills')}>Skills</Nav.Link>
-            <Nav.Link href="#contact-me" className={activeLink == 'contactme' ? 'active navbar-link' : 'navbar-link'} onClick={() => onUpdateActiveLink('contactme')}>Contact</Nav.Link>
+          <Nav activeKey={activeLink} className="ms-auto align-items-lg-center">
+            <Nav.Link eventKey="home" href="#home" className="navbar-link" onClick={() => onUpdateActiveLink('home')}>Home</Nav.Link>
+            <Nav.Link eventKey="education" href="#education" className="navbar-link" onClick={() => onUpdateActiveLink('education')}>Education</Nav.Link>
+            <Nav.Link eventKey="experience" href="#experience" className="navbar-link" onClick={() => onUpdateActiveLink('experience')}>Experience</Nav.Link>
+            <Nav.Link eventKey="projects" href="#projects" className="navbar-link" onClick={() => onUpdateActiveLink('projects')}>Projects</Nav.Link>
+            <Nav.Link eventKey="skills" href="#skills" className="navbar-link" onClick={() => onUpdateActiveLink('skills')}>Skills</Nav.Link>
+            <Nav.Link eventKey="contactme" href="#contact-me" className="navbar-link" onClick={() => onUpdateActiveLink('contactme')}>Contact</Nav.Link>
           </Nav>
           <span className='navbar-text'>
             <div className='social-icon'>

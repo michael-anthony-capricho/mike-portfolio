@@ -45,21 +45,21 @@ function Skills(){
     
       return (
         <section className="skills" id="skills">
+          <Container>
           <Motion.h1
             className="skills-header"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
           >
             Skills
           </Motion.h1>
-          <Container py={5}>
             <Motion.div
                     variants={showcont}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: true, amount: 0.1 }}>
+                    viewport={{ once: false, amount: 0.1 }}>
             <MDBRow className='row-cols-1 row-cols-md-5 g-4'>
                 
                     <MDBCol>
