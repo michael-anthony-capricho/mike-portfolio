@@ -1,8 +1,4 @@
-import { useState, useEffect, useRef } from "react";
-import { Container, Row, Col, Card, CardBody, Form } from "react-bootstrap";
-import { ArrowRightCircle, Download, ExclamationOctagon } from 'react-bootstrap-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faClock } from '@fortawesome/free-solid-svg-icons'
+import { Container } from "react-bootstrap";
 import cSharp from '../img/csharp.png'
 import dotNet from '../img/dotnet.png'
 import cpp from '../img/c++.svg'
@@ -15,31 +11,19 @@ import sqlPng from '../img/sql.png'
 import firebasePng from '../img/firebase.png'
 import apiPng from '../img/api.png'
 import reacjsPng from '../img/reactjs.webp'
-import TrackVisibility from 'react-on-screen';
 import '../css/Skills.css'
-import { MDBCard, MDBCardImage, MDBCardBody, MDBCardTitle, MDBCardText, MDBRow, MDBCol} from 'mdb-react-ui-kit';
-import {motion, stagger, transform, useInView, useMotionValueEvent, useScroll, useTransform} from 'framer-motion'
+import { MDBCard, MDBCardImage, MDBCardBody, MDBCardTitle, MDBRow, MDBCol} from 'mdb-react-ui-kit';
+import { motion as Motion } from 'framer-motion'
 
 
-function skills(){
-    const ref1 = useRef(null); 
-    const ref2 = useRef(null); 
-    const ref3 = useRef(null); 
-
-    const isInView1 = useInView(ref1, {
-        amount: "100%",
-    });
-    const isInView2 = useInView(ref2, {
-        amount: "100%"
-    });
-    const isInView3 = useInView(ref3, {
-        amount: "100%"
-    });
-
+function Skills(){
     const showcont = {
+        hidden: { opacity: 0 },
         show: {
+            opacity: 1,
             transition: {
-                staggerChildren: .1,
+                staggerChildren: 0.08,
+                delayChildren: 0.04,
             }
         }
     }
@@ -47,47 +31,39 @@ function skills(){
     const item = {
         hidden: {
             opacity: 0,
-            y: 200
+            y: 24
         },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                ease: [.6, .01, .05, .95],
-                duration: 1.6
+                ease: "easeOut",
+                duration: 0.45
             }
-        },
-        exit: {
-            opacity: 0,
-            y: -200,
-            transition: {
-                ease: 'easeInOut',
-                duration: .8
-            }
-        }
-    }
-
-    const item1 = {
-        show: {
-            opacity: 0,
-            y: 0,
         }
     }
     
       return (
         <section className="skills" id="skills">
-          <h1 className="skills-header">Skills</h1>
+          <Motion.h1
+            className="skills-header"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          >
+            Skills
+          </Motion.h1>
           <Container py={5}>
-            <motion.div 
-                    ref={ref1}
+            <Motion.div
                     variants={showcont}
-                    initial='hidden'
-                    animate={isInView1 ? "show" : "hidden"}
-                    exit='exit'>
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.1 }}>
             <MDBRow className='row-cols-1 row-cols-md-5 g-4'>
                 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={cSharp}
@@ -99,11 +75,11 @@ function skills(){
                                 <MDBCardTitle>C#</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={dotNet}
@@ -115,11 +91,11 @@ function skills(){
                                 <MDBCardTitle>.NET</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={cpp}
@@ -131,11 +107,11 @@ function skills(){
                                 <MDBCardTitle>C++</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={js}
@@ -147,11 +123,11 @@ function skills(){
                                 <MDBCardTitle>JavaScript</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={htmlPng}
@@ -163,11 +139,11 @@ function skills(){
                                 <MDBCardTitle>HTML</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={cssPng}
@@ -179,11 +155,11 @@ function skills(){
                                 <MDBCardTitle>CSS</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={nodejsPng}
@@ -195,11 +171,11 @@ function skills(){
                                 <MDBCardTitle>NodeJS</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={jqueryPng}
@@ -211,11 +187,11 @@ function skills(){
                                 <MDBCardTitle>JQuery</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={sqlPng}
@@ -227,11 +203,11 @@ function skills(){
                                 <MDBCardTitle>SQL</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={firebasePng}
@@ -243,11 +219,11 @@ function skills(){
                                 <MDBCardTitle>Firebase Database</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={apiPng}
@@ -259,11 +235,11 @@ function skills(){
                                 <MDBCardTitle>API Integration</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                     <MDBCol>
-                        <motion.div variants={item}>
+                        <Motion.div variants={item}>
                             <MDBCard alignment="center" className="card-size">
                             <MDBCardImage
                                 src={reacjsPng}
@@ -275,15 +251,15 @@ function skills(){
                                 <MDBCardTitle>ReactJS</MDBCardTitle>
                             </MDBCardBody>
                             </MDBCard>  
-                        </motion.div>
+                        </Motion.div>
                     </MDBCol>
 
                 
             </MDBRow>
-            </motion.div>
+            </Motion.div>
           </Container>
         </section>
       )
 }
 
-export default skills;
+export default Skills;
